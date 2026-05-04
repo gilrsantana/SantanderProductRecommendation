@@ -1,0 +1,6 @@
+@SantanderProductRecommendation_HostAddress = http://localhost:5100
+
+GET {{SantanderProductRecommendation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

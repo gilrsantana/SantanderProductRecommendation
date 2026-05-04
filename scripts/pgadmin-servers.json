@@ -1,0 +1,19 @@
+{
+    "Servers": {
+        "1": {
+            "Name": "Santander PostgreSQL",
+            "Group": "Servers",
+            "Port": 5432,
+            "Host": "postgres",
+            "SSLMode": "prefer",
+            "MaintenanceDB": "santander_recommendation",
+            "Username": "admin",
+            "PassFile": "/var/lib/pgadmin/storage/passfile",
+            "Shared": true,
+            "ConnectionParameters": {
+                "connect_timeout": 10,
+                "sslmode": "prefer"
+            }
+        }
+    }
+}
