@@ -27,7 +27,7 @@ O dataset original vem da competição [Santander Product Recommendation](https:
 1. **Escala:** ~950K clientes × 17 meses = ~13.6M registros
 2. **Multiclassifikation:** 24 produtos possíveis para recomendar
 3. **Temporalidade:** Cada mês depende dos meses anteriores (data leakage é um risco real)
-4. **Desbalanceamento:** A maioria dos clientes não contrata novos produtos (>99%阴性)
+4. **Desbalanceamento:** A maioria dos clientes não contrata novos produtos (>99%)
 
 ### 1.2 O Dataset Santander
 
@@ -67,32 +67,32 @@ Aucune dessas abordagens, isoladamente, resolve nosso problema de forma escaláv
 **Nossa solução: Two-Stage Retrieval + Ranking**
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│              STAGE 1: Retrieval                │
-│   (pgvector - Approximate Nearest Neighbors) │
+┌─────────────────────────────────────────────┐
+│              STAGE 1: Retrieval             │
+│ (pgvector - Approximate Nearest Neighbors)  │
 │                                             │
 │   • Buscar 50 candidatos mais relevantes    │
-│   • Tempo: <50ms                          │
-│   • Custo: Baixo (busca vetorial)         │
+│   • Tempo: <50ms                            │
+│   • Custo: Baixo (busca vetorial)           │
 └─────────────────────────────────────────────┘
                       │
                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                STAGE 2: Ranking                  │
-│              (ML.NET Classifier)                  │
+┌─────────────────────────────────────────────┐
+│                STAGE 2: Ranking             │
+│              (ML.NET Classifier)            │
 │                                             │
 │   • Classificar os 50 candidatos            │
-│   • Calcular probabilidade de contratação  │
-│   • Ranking final por score               │
+│   • Calcular probabilidade de contratação   │
+│   • Ranking final por score                 │
 └─────────────────────────────────────────────┘
                       │
                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                 Gatekeeper                    │
-│   • Remover duplicatas                      │
-│   • Verificar elegibilidade               │
-│   • Compliance bancário                   │
-└─────────────────────────────────────────────┘
+┌────────────────────────────────────────────┐
+│                 Gatekeeper                 │
+│   • Remover duplicatas                     │
+│   • Verificar elegibilidade                │
+│   • Compliance bancário                    │
+└────────────────────────────────────────────┘
 ```
 
 ### 2.2 Decisões Tecnológicas
