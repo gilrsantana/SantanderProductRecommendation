@@ -12,7 +12,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./scripts/init-postgres.sql:/docker-entrypoint-initdb.d/init-postgres.sql
+      - ./scripts/00-init/01-init-postgres.sql:/docker-entrypoint-initdb.d/01-init-postgres.sql
     networks:
       - santander-network
     healthcheck:
@@ -86,7 +86,7 @@ services:
       - "5050:80"
     volumes:
       - pgadmin_data:/var/lib/pgadmin
-      - ./scripts/pgadmin-servers.json:/pgadmin4/servers.json
+      - ./scripts/04-utils/pgadmin-servers.json:/pgadmin4/servers.json
     entrypoint:
       - /bin/sh
       - -c

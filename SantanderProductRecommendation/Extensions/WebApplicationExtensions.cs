@@ -10,7 +10,7 @@ public static class WebApplicationExtensions
             app.UseSwagger();
             app.UseSwaggerUI(options =>
             {
-                options.SwaggerEndpoint("/v1/swagger.json", "Santander Product Recommendation API");
+                options.SwaggerEndpoint("/swagger/v1/swagger.json", "Santander Product Recommendation API");
             });
         }
 

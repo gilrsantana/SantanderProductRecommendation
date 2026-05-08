@@ -2,6 +2,8 @@ using SantanderProductRecommendation.Configuration;
 using SantanderProductRecommendation.Middlewares;
 using SantanderProductRecommendation.Services.Ingestion.Interfaces;
 using SantanderProductRecommendation.Services.Ingestion.Implementations;
+using SantanderProductRecommendation.Services.FeatureEngineering.Interfaces;
+using SantanderProductRecommendation.Services.FeatureEngineering.Implementations;
 
 namespace SantanderProductRecommendation.Extensions;
 
@@ -12,11 +14,11 @@ public static class ServiceCollectionExtensions
         services.AddControllers();
         services
             .AddEndpointsApiExplorer()
-            .AddOpenApi()
-            .AddSwaggerGen()
+            .AddSwaggerGen() 
             .AddExceptionHandlerServices()
             .AddIngestionServices(configuration)
             .AddHostedService<IngestionBackgroundService>()
+            .AddFeatureEngineeringServices()
             .AddCors(options =>
             {
                 options.AddPolicy("AllowAll", policy =>
@@ -40,6 +42,17 @@ public static class ServiceCollectionExtensions
             .AddSingleton<ICsvValidationService, CsvValidationService>()
             .AddSingleton<IJobRepository, JobRepository>()
             .AddSingleton<IIngestionService, IngestionService>();
+
+        return services;
+    }
+
+    public static IServiceCollection AddFeatureEngineeringServices(this IServiceCollection services)
+    {
+        services
+            .AddSingleton<IFeatureJobRepository, FeatureJobRepository>()
+            .AddSingleton<IFeatureEngineeringRepository, FeatureEngineeringRepository>()
+            .AddSingleton<IFeatureEngineeringService, FeatureEngineeringService>()
+            .AddHostedService<FeatureEngineeringBackgroundService>();
 
         return services;
     }
